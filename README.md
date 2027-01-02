@@ -1,32 +1,17 @@
 # Data-Driven-AMR
-最近用 Astra 把自己发表过的论文全部扫描了一遍，发现了一个七年前的错误。
 
-这是我2019TVT上的一篇早期工作（Data-Driven Deep Learning for Automatic Modulation Recognition in Cognitive Radios）。
+Recently, I used Astra to review all my published papers and discovered a mistake I made seven years ago.
 
-当时写完论文后没有仔细复查代码，导致生成星座图时遗漏了功率归一化，使得16QAM和64QAM在低信噪比下也能通过功率差异轻松区分，从而高估了分类准确率。
+This was one of my early works, *Data-Driven Deep Learning for Automatic Modulation Recognition in Cognitive Radios*, published in IEEE TVT in 2019.
 
-``
+At the time, I did not carefully double-check the code and overlooked power normalization when generating the constellation diagrams. As a result, 16QAM and 64QAM could be easily distinguished based on their power differences, even at low SNRs, leading to an overestimation of the classification accuracy reported in Fig. 6.
+
+The missing line was:
+
+```python
 y = y / np.sqrt(np.mean(np.abs(y)**2, axis=1, keepdims=True))
-``
+```
 
-简单写了两个脚本，用最近均值分类器验证了一下这个问题。
+I wrote two simple scripts to demonstrate the impact of this issue using a nearest-centroid classifier, with and without power normalization.
 
 <img width="3240" height="2060" alt="image" src="https://github.com/user-attachments/assets/aa014831-c50c-46ca-8197-480a0c3a271f" />
-
-没想到七年前漏写的一行代码，七年后被大模型给揪出来了。没训练过的碳基小模型确实不太行。
-
-回想入职这三四年，最早用GPT的时候，主要是润色论文、写写本子，偶尔让它帮忙改几行代码。后来开始用Claude写代码，慢慢地自己动手写代码的次数越来越少，到现在已经可以把一个想法丢给它，让它自己去实现、调试、跑实验、分析结果。前两年还在吐槽大模型写的代码有多少Bug，现在已经轮到它来检查我的代码了。
-
-今年年初，我还兴致勃勃地想着，要坚持自己写代码、solo论文到40岁。今年倒是坚持下来了，后面就不好说了。最近用Claude做了一些代码分析和仿真，整个过程基本不需要自己动什么脑子，有时候甚至觉得自己动手还耽误它干活。
-
-最近组里的硕士也经常和我聊未来工作的事情。虽然我从研二就让他们出去实习了，但听他们说，今年的工作依然很难找。有学生在考虑要不要转硬件，感觉软件这条路越来越难走了。其实我也不知道该怎么建议，按照目前这个进化速度，感觉硬件可能也快了。
-
-我自己也不是搞大模型的，纯粹是个重度用户。这几年最大的感触就是，很多我原本觉得短期内不太可能实现的事情，往往过了几个月就实现了，甚至还没来得及感慨一下，就已经习以为常了。
-
-以前学生问我未来做什么方向比较好，我多少还能根据自己的一些经历给点建议。现在越来越不敢给建议了。毕竟一个硕士的培养周期是三年，三年前的GPT和Claude是什么水平，今天又是什么水平？拿自己过去十几年学习和工作的经验去指导学生未来几年的发展，到底还有多少参考价值，我也说不准。
-
-学生在担心三年后毕业能干嘛，说实话，我也不知道三年后自己还能干嘛。
-
-想来想去，可能到最后，只有人与人之间的交流还有些必要，得多出去和别人social了。
-
-可问题是，我还是个i人，哎！
